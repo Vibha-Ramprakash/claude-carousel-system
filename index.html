@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Carousel System · free guide · @vibha.in.progress</title>
+<style>
+@font-face { font-family: 'Inter'; src: url(fonts/inter-normal-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Inter'; src: url(fonts/inter-normal-500.woff2) format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Inter'; src: url(fonts/inter-normal-600.woff2) format('woff2'); font-weight: 600; }
+@font-face { font-family: 'Inter'; src: url(fonts/inter-normal-700.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Inter Tight'; src: url(fonts/inter-tight-normal-500.woff2) format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Inter Tight'; src: url(fonts/inter-tight-normal-600.woff2) format('woff2'); font-weight: 600; }
+@font-face { font-family: 'Inter Tight'; src: url(fonts/inter-tight-normal-700.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Inter Tight'; src: url(fonts/inter-tight-normal-800.woff2) format('woff2'); font-weight: 800; }
+@font-face { font-family: 'Inter Tight'; src: url(fonts/inter-tight-normal-900.woff2) format('woff2'); font-weight: 900; }
+@font-face { font-family: 'Inter Tight'; src: url(fonts/inter-tight-italic-800.woff2) format('woff2'); font-weight: 800; font-style: italic; }
+@font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono-normal-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono-normal-600.woff2) format('woff2'); font-weight: 600; }
+
+:root { --bg: #f6f4ef; --ink: #141416; --mute: #6b6a66; --line: rgba(20,20,22,.1); --acc: #ff2d55; --card: #fff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 400 25px/1.55 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(rgba(20,20,30,.11) 1.2px, transparent 1.4px); background-size: 34px 34px; }
+img { display: block; max-width: 100%; }
+.wrap { width: 940px; margin: 0 auto; padding: 0 0 80px; }
+.tt { font-family: 'Inter Tight', 'Inter', sans-serif; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.acc { color: var(--acc); }
+em.it { font-style: italic; color: var(--acc); }
+
+/* top bar */
+.top { display: flex; align-items: center; justify-content: space-between; padding: 40px 0 0; }
+.me { display: flex; align-items: center; gap: 16px; font: 700 26px/1 'Inter Tight'; }
+.me img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--acc); }
+.pill { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 10px 20px; font: 700 20px/1 'Inter Tight'; background: var(--ink); color: #fff; letter-spacing: .2px; }
+.pill.red { background: var(--acc); }
+.pill.lt { background: #fff; color: var(--ink); box-shadow: 0 0 0 1.5px var(--line); }
+
+/* hero */
+.hero { padding: 64px 0 30px; text-align: center; }
+.eyebrow { font: 700 20px/1 'JetBrains Mono', monospace; letter-spacing: 3px; text-transform: uppercase; color: var(--acc); }
+h1 { font: 900 98px/.98 'Inter Tight'; letter-spacing: -4px; margin: 22px 0 26px; }
+.sub { font: 500 29px/1.45 'Inter'; color: #3b3a37; max-width: 800px; margin: 0 auto; }
+.fan { position: relative; height: 440px; margin: 56px 0 10px; }
+.fan .cv { position: absolute; top: 40px; width: 250px; border-radius: 18px; overflow: visible; }
+.fan .cv img { border-radius: 18px; box-shadow: 0 30px 60px rgba(20,20,22,.22); }
+.fan .vw { position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); white-space: nowrap; background: var(--ink); color: #fff; border-radius: 999px; padding: 9px 18px; font: 800 22px/1 'Inter Tight'; box-shadow: 0 10px 24px rgba(0,0,0,.2); }
+.fan .vw b { color: #ffc83d; }
+.stat { display: inline-flex; gap: 14px; align-items: baseline; margin-top: 46px; font: 600 26px/1.3 'Inter'; color: #3b3a37; }
+.stat b { font: 900 46px/1 'Inter Tight'; color: var(--ink); letter-spacing: -1.5px; }
+
+/* section */
+.sec { margin-top: 110px; }
+.kick { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+.num { font: 900 26px/1 'JetBrains Mono', monospace; color: #fff; background: var(--acc); border-radius: 12px; padding: 10px 14px; letter-spacing: 1px; }
+.kick .lab { font: 700 21px/1 'JetBrains Mono', monospace; letter-spacing: 2.5px; text-transform: uppercase; color: var(--mute); }
+h2 { font: 900 76px/1.02 'Inter Tight'; letter-spacing: -3px; margin: 0 0 22px; }
+h3 { font: 800 40px/1.12 'Inter Tight'; letter-spacing: -1.2px; margin: 54px 0 14px; display: flex; align-items: center; gap: 16px; }
+h3 .lg { width: 54px; height: 54px; border-radius: 14px; background: #fff; padding: 7px; box-shadow: 0 0 0 1.5px var(--line); }
+p { margin: 0 0 18px; }
+.lead { font: 500 29px/1.5 'Inter'; color: #2a2927; }
+
+.card { background: var(--card); border-radius: 26px; box-shadow: 0 0 0 1.5px var(--line), 0 24px 50px rgba(20,20,22,.07); padding: 30px 34px; }
+
+/* system line */
+.sys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; align-items: start; margin-top: 30px; position: relative; }
+.sys::before { content: ''; position: absolute; left: 60px; right: 60px; top: 52px; height: 4px; background: repeating-linear-gradient(90deg, var(--acc) 0 14px, transparent 14px 22px); }
+.node { position: relative; text-align: center; }
+.node .ic { width: 104px; height: 104px; margin: 0 auto; border-radius: 26px; background: #fff; box-shadow: 0 0 0 1.5px var(--line), 0 14px 30px rgba(20,20,22,.12); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.node .ic img { width: 64px; height: 64px; object-fit: contain; }
+.node .ic.dk { background: var(--ink); color: #fff; font: 700 18px/1.1 'JetBrains Mono'; }
+.node .ic.cvr img { width: 100%; height: 100%; object-fit: cover; }
+.node .ic.gold { box-shadow: 0 0 0 4px #ffc83d, 0 14px 30px rgba(20,20,22,.18); }
+.node .nm { font: 800 21px/1.15 'Inter Tight'; margin-top: 16px; }
+.node .ds { font: 500 16px/1.3 'Inter'; color: var(--mute); margin-top: 4px; }
+
+/* swap */
+.swap { display: grid; grid-template-columns: 1fr 90px 1fr; align-items: center; gap: 0; margin-top: 26px; }
+.swap .side { border-radius: 22px; padding: 24px 26px; }
+.swap .bad { background: #ece9e3; color: #6b6a66; }
+.swap .bad .x { text-decoration: line-through; text-decoration-color: var(--acc); text-decoration-thickness: 4px; }
+.swap .good { background: var(--ink); color: #fff; box-shadow: 0 0 0 4px #ffc83d; }
+.swap .t { font: 800 30px/1.15 'Inter Tight'; }
+.swap .s { font: 500 19px/1.4 'Inter'; opacity: .75; margin-top: 8px; }
+.swap .arr { text-align: center; font: 900 50px/1 'Inter Tight'; color: var(--acc); }
+
+/* needs */
+.needs { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+.need { display: inline-flex; align-items: center; gap: 12px; background: #fff; border-radius: 16px; padding: 12px 18px 12px 12px; box-shadow: 0 0 0 1.5px var(--line); font: 700 22px/1.1 'Inter Tight'; }
+.need img { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; }
+.need small { display: block; font: 500 16px/1.2 'Inter'; color: var(--mute); margin-top: 3px; }
+
+/* chips + pins */
+.chips { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 26px; }
+.chip { display: inline-flex; align-items: center; gap: 10px; background: #fff; border-radius: 999px; padding: 12px 22px; font: 700 23px/1 'Inter Tight'; box-shadow: 0 0 0 1.5px var(--line); }
+.chip svg { width: 22px; height: 22px; }
+.pins { columns: 4; column-gap: 14px; }
+.pins img { width: 100%; border-radius: 14px; margin-bottom: 14px; break-inside: avoid; box-shadow: 0 10px 24px rgba(20,20,22,.12); }
+
+/* prompt box */
+.prompt { position: relative; background: #fff; border-radius: 22px; box-shadow: 0 0 0 2px var(--ink), 6px 6px 0 var(--ink); padding: 26px 30px 28px; margin: 22px 0 10px; }
+.prompt .hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.prompt .hd .w { display: flex; align-items: center; gap: 10px; font: 700 18px/1 'JetBrains Mono'; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mute); }
+.prompt .hd .w img { width: 28px; height: 28px; object-fit: contain; }
+.copy { font: 700 18px/1 'Inter Tight'; background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; }
+.copy.ok { background: #1f9d55; }
+.prompt .tx { font: 500 25px/1.55 'Inter'; white-space: pre-wrap; color: #1b1b1d; }
+.prompt .tx mark { background: #ffe1e8; color: var(--acc); border-radius: 6px; padding: 0 5px; font-weight: 700; }
+
+/* screenshot */
+.shot { border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1.5px var(--line), 0 26px 50px rgba(20,20,22,.14); background: #111; margin: 26px 0; }
+.shot .bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; background: #1b1b1d; color: #bbb; font: 600 17px/1 'JetBrains Mono'; }
+.shot .bar i { width: 13px; height: 13px; border-radius: 50%; background: #ff5f57; display: inline-block; }
+.shot .bar i:nth-child(2) { background: #febc2e; } .shot .bar i:nth-child(3) { background: #28c840; margin-right: 10px; }
+.shot .crop { overflow: hidden; }
+.shot .crop img { width: 100%; }
+
+/* insight */
+.ins { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 24px; }
+.ins .sl { position: relative; }
+.ins .sl img { border-radius: 18px; box-shadow: 0 22px 44px rgba(20,20,22,.18); }
+.ins .tag { display: inline-block; margin-bottom: 14px; }
+.ins .cap { font: 600 21px/1.4 'Inter'; color: #3b3a37; margin-top: 16px; }
+.callout { margin-top: 30px; border-left: 8px solid var(--acc); background: #fff; border-radius: 0 22px 22px 0; padding: 24px 30px; font: 700 30px/1.35 'Inter Tight'; letter-spacing: -.4px; box-shadow: 0 0 0 1.5px var(--line); }
+
+/* breakdown table */
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 22px; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1.5px var(--line); }
+.tbl th { text-align: left; font: 800 20px/1 'JetBrains Mono'; letter-spacing: 1.5px; text-transform: uppercase; padding: 20px 22px; color: #fff; }
+.tbl th:nth-child(1) { background: var(--acc); } .tbl th:nth-child(2) { background: #141416; } .tbl th:nth-child(3) { background: #3a3a40; }
+.tbl td { padding: 20px 22px; font: 600 23px/1.3 'Inter Tight'; border-top: 1.5px solid var(--line); vertical-align: top; }
+.note { font: 500 19px/1.45 'Inter'; color: var(--mute); margin-top: 12px; }
+
+/* code card */
+.code { background: #121214; color: #e9e7e2; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px rgba(20,20,22,.25); margin: 26px 0; }
+.code .bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; background: #1d1d20; }
+.code .bar .f { display: flex; align-items: center; gap: 12px; font: 600 20px/1 'JetBrains Mono'; color: #fff; }
+.code .bar .f svg { width: 24px; height: 28px; }
+.code .bar .copy { background: var(--acc); }
+.code pre { margin: 0; padding: 26px 30px 30px; font: 400 19.5px/1.62 'JetBrains Mono', monospace; white-space: pre-wrap; }
+.code .k { color: #ff7a93; } .code .c { color: #7d7b76; } .code .h { color: #ffc83d; font-weight: 600; } .code .s { color: #9be9b4; }
+
+/* storyboard */
+.sb { background: #fff; border-radius: 24px; box-shadow: 0 0 0 1.5px var(--line), 0 26px 50px rgba(20,20,22,.12); overflow: hidden; margin-top: 26px; }
+.sb .bar { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1.5px solid var(--line); font: 700 19px/1 'JetBrains Mono'; }
+.sb .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; padding: 22px; position: relative; }
+.sb .grid div { position: relative; }
+.sb .grid img { border-radius: 10px; box-shadow: 0 6px 14px rgba(20,20,22,.14); }
+.sb .grid span { position: absolute; left: 6px; top: 6px; background: rgba(20,20,22,.78); color: #fff; font: 700 13px/1 'JetBrains Mono'; border-radius: 6px; padding: 4px 6px; }
+.sb .grid .lift img { transform: rotate(-4deg) scale(1.08); box-shadow: 0 0 0 4px var(--acc), 0 22px 40px rgba(20,20,22,.35); }
+.sb .grid .slot img { opacity: .25; }
+.sb .grid .cur { position: absolute; width: 46px; right: -14px; bottom: -22px; z-index: 3; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)); }
+.sb .foot { display: flex; gap: 12px; padding: 0 22px 22px; }
+
+/* results */
+.res { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 30px; }
+.res img { border-radius: 14px; box-shadow: 0 16px 34px rgba(20,20,22,.16); }
+.res .v { text-align: center; margin-top: 12px; font: 900 27px/1 'Inter Tight'; letter-spacing: -.8px; }
+.res .v small { display: block; font: 600 15px/1 'JetBrains Mono'; color: var(--mute); margin-top: 6px; letter-spacing: 1px; }
+
+/* sign off */
+.end { margin-top: 120px; text-align: center; }
+.end .love { font: 800 italic 64px/1 'Inter Tight'; letter-spacing: -2px; }
+.end .love span { color: var(--acc); }
+.end .me2 { display: inline-flex; align-items: center; gap: 16px; margin-top: 26px; font: 700 26px/1 'Inter Tight'; }
+.end .me2 img { width: 74px; height: 74px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--acc); }
+.hop { margin: 60px auto 0; display: inline-block; background: var(--ink); color: #fff; border-radius: 22px; padding: 22px 32px; font: 700 27px/1.3 'Inter Tight'; }
+.stepsmini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; text-align: left; }
+.stepsmini div { background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: 0 0 0 1.5px var(--line); font: 700 21px/1.25 'Inter Tight'; }
+.stepsmini b { display: block; color: var(--acc); font: 800 17px/1 'JetBrains Mono'; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="me"><img src="img/avatar.jpg" alt="">@vibha.in.progress</div>
+    <span class="pill red">FREE · you commented CAROUSEL 💌</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">The AI carousel system</div>
+    <h1 class="tt">Teach Claude your taste.<br>Get carousels that look like <em class="it">yours.</em></h1>
+    <p class="sub">Most Claude carousels look the same. This is the exact system I use so mine don't: four steps, a few copy-paste prompts, and one skill you build once.</p>
+
+    <div class="fan">
+      <div class="cv" style="left:0;top:110px;width:236px;transform:rotate(-9deg)"><img src="img/cover_marketing.jpg" alt=""><div class="vw"><b>28,706</b> views</div></div>
+      <div class="cv" style="left:150px;top:56px;width:248px;transform:rotate(-4.5deg);z-index:1"><img src="img/cover_artifacts.jpg" alt=""><div class="vw"><b>34,370</b> views</div></div>
+      <div class="cv" style="left:542px;top:56px;width:248px;transform:rotate(4.5deg);z-index:1"><img src="img/cover_plugins.jpg" alt=""><div class="vw"><b>59,438</b> views</div></div>
+      <div class="cv" style="left:704px;top:110px;width:236px;transform:rotate(9deg)"><img src="img/cover_whatsapp.jpg" alt=""><div class="vw"><b>28,788</b> views</div></div>
+      <div class="cv" style="left:330px;top:0;width:280px;z-index:2"><img src="img/cover_videoeditor.jpg" alt="" style="box-shadow:0 0 0 5px #ffc83d,0 34px 70px rgba(20,20,22,.3)"><div class="vw"><b>97,456</b> views</div></div>
+    </div>
+    <div class="stat">my real carousels · <b>107K</b> followers on Instagram</div>
+  </section>
+
+  <!-- THE IDEA -->
+  <section class="sec">
+    <div class="kick"><span class="num">00</span><span class="lab">The idea</span></div>
+    <h2 class="tt">The one skill <em class="it">swap</em></h2>
+    <p class="lead">When you ask Claude for a carousel, it falls back on its default style. That's why so many look alike: the same paper look, the same fonts, the same "30 prompts" list. The fix is to swap that default for a skill that knows <b>your</b> taste and <b>your</b> numbers.</p>
+    <div class="swap">
+      <div class="side bad"><div class="t x">Claude's default style</div><div class="s">generic layouts, generic topics</div></div>
+      <div class="arr">→</div>
+      <div class="side good"><div class="t">Your SKILL.md</div><div class="s">your taste + your winners + what top creators do</div></div>
+    </div>
+
+    <h3 class="tt">The whole system, at a glance</h3>
+    <div class="sys">
+      <div class="node"><div class="ic"><img src="img/pinterest.png" alt=""></div><div class="nm">Pinterest</div><div class="ds">your taste</div></div>
+      <div class="node"><div class="ic"><img src="img/metricool.png" alt=""></div><div class="nm">Metricool</div><div class="ds">your numbers</div></div>
+      <div class="node"><div class="ic"><img src="img/apify.png" alt=""></div><div class="nm">Apify</div><div class="ds">top creators</div></div>
+      <div class="node"><div class="ic dk">SKILL<br>.md</div><div class="nm">SKILL.md</div><div class="ds">built with skill-creator</div></div>
+      <div class="node"><div class="ic"><img src="img/claude-spark.svg" alt=""></div><div class="nm">/ig-carousel</div><div class="ds">topics + visuals</div></div>
+      <div class="node"><div class="ic dk" style="font-size:34px">▦</div><div class="nm">Storyboard</div><div class="ds">you review</div></div>
+      <div class="node"><div class="ic cvr gold"><img src="img/cover_videoeditor.jpg" alt=""></div><div class="nm">Carousel</div><div class="ds">yours</div></div>
+    </div>
+
+    <h3 class="tt">What you'll need</h3>
+    <div class="needs">
+      <div class="need"><img src="img/claude.png" alt=""><div>Claude<small>with Cowork</small></div></div>
+      <div class="need"><img src="img/pinterest.png" alt=""><div>Pinterest<small>one board</small></div></div>
+      <div class="need"><img src="img/metricool.png" alt=""><div>Metricool<small>connector on in Claude</small></div></div>
+      <div class="need"><img src="img/apify.png" alt=""><div>Apify<small>Instagram Scraper</small></div></div>
+      <div class="need"><img src="img/chrome.png" alt=""><div>Claude in Chrome<small>picks the visuals</small></div></div>
+    </div>
+  </section>
+
+  <!-- STEP 01 -->
+  <section class="sec">
+    <div class="kick"><span class="num">01</span><span class="lab">Step one</span></div>
+    <h2 class="tt">Teach Claude <em class="it">your taste</em></h2>
+    <p class="lead">I do this in two ways. One shows Claude what looks good to you. The other shows it what actually works for your audience.</p>
+
+    <h3 class="tt"><img class="lg" src="img/pinterest.png" alt="">Way 1 · Pinterest</h3>
+    <p>Search for <b>"IG carousels"</b>, or try words that pull up visuals like these. Save everything you love to one board. I call mine <b>IG carousels</b>.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="2.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg>IG carousels</span>
+      <span class="chip">surreal</span><span class="chip">dreamscape</span><span class="chip">futurescape</span><span class="chip">graphics inspiration</span><span class="chip">conceptual illustration</span>
+    </div>
+    <div class="pins">
+      <img src="img/pin_ig_01.jpg" alt=""><img src="img/pin_surreal_02.jpg" alt=""><img src="img/pin_dream_01.jpg" alt="">
+      <img src="img/pin_future_01.jpg" alt=""><img src="img/pin_graphics_01.jpg" alt=""><img src="img/pin_concept_01.jpg" alt="">
+      <img src="img/pin_ig_02.jpg" alt=""><img src="img/pin_future_02.jpg" alt=""><img src="img/pin_concept_02.jpg" alt="">
+      <img src="img/pin_dream_02.jpg" alt=""><img src="img/pin_graphics_02.jpg" alt=""><img src="img/pin_surreal_03.jpg" alt="">
+    </div>
+    <p class="note">Real pins from my own Pinterest searches.</p>
+
+    <h3 class="tt"><img class="lg" src="img/metricool.png" alt="">Way 2 · your own numbers</h3>
+    <p>Open <b>Claude Cowork</b>, turn on the <b>Metricool connector</b> (Metricool has to be linked to your Instagram), and paste this:</p>
+    <div class="prompt">
+      <div class="hd"><span class="w"><img src="img/claude-spark.svg" alt="">Prompt · Claude Cowork</span><button class="copy">Copy</button></div>
+      <div class="tx">Use the Metricool connector and pull every carousel I've posted on Instagram.
+Sort them by <mark>saves, shares, follows and likes</mark> and show me a table.
+Then tell me what my best carousels have in common that my weakest ones don't. Look at slide 1, slide 2, the topic, the format and the visuals. Quote the actual slide text so I can see it.</div>
+    </div>
+    <div class="shot"><div class="bar"><i></i><i></i><i></i>claude.com · Claude Cowork</div><div class="crop" style="height:430px"><img src="img/page_cowork.jpg" alt="" style="margin-top:-150px"></div></div>
+
+    <h3 class="tt">What it found in mine</h3>
+    <div class="ins">
+      <div class="sl"><span class="pill red tag">Slide 1 = the payoff</span><img src="img/videoeditor_01.jpg" alt=""><div class="cap">The result goes right on the cover. No warm-up.</div></div>
+      <div class="sl"><span class="pill tag">Slide 2 = a re-hook</span><img src="img/videoeditor_02.jpg" alt=""><div class="cap">A fresh reason to keep swiping.</div></div>
+    </div>
+    <div class="callout">My best carousels have the payoff on slide 1, and slide 2 is almost always a re-hook. Yours might be different. That's the point: let your own numbers tell you.</div>
+  </section>
+
+  <!-- STEP 02 -->
+  <section class="sec">
+    <div class="kick"><span class="num">02</span><span class="lab">Step two</span></div>
+    <h2 class="tt">Steal what <em class="it">already works</em></h2>
+    <p class="lead">Use <b>Apify</b> to scroll through Instagram for you, find the top-performing carousels from your favourite creators, and break them down by topic, format and visuals.</p>
+    <div class="prompt">
+      <div class="hd"><span class="w"><img src="img/apify.png" alt="">Prompt · Claude + Apify</span><button class="copy">Copy</button></div>
+      <div class="tx">Use Apify's Instagram Scraper on these creators: <mark>@creator1, @creator2, @creator3</mark>.
+Keep only carousels and find their top-performing ones (most likes and comments).
+Break each one down by <mark>topic, format and visuals</mark> in a table.
+Then give me the patterns that keep showing up, and which of them would suit my account.</div>
+    </div>
+    <div class="shot"><div class="bar"><i></i><i></i><i></i>apify.com · Instagram Scraper</div><div class="crop" style="height:330px"><img src="img/page_apify.jpg" alt=""></div></div>
+    <p>You'll get a breakdown like this. These rows come from my own run:</p>
+    <table class="tbl">
+      <tr><th>Topic</th><th>Format</th><th>Visuals</th></tr>
+      <tr><td>marketing prompts</td><td>big-number list</td><td>paper + orange asterisk</td></tr>
+      <tr><td>prompt quality</td><td>bad vs good vs great</td><td>white + Claude icons</td></tr>
+      <tr><td>beginner prompts</td><td>big-number list</td><td>cream + condensed caps</td></tr>
+    </table>
+    <p class="note">Tip: pick creators in your niche whose carousels you actually save, not just the biggest accounts.</p>
+  </section>
+
+  <!-- STEP 03 -->
+  <section class="sec">
+    <div class="kick"><span class="num">03</span><span class="lab">Step three</span></div>
+    <h2 class="tt">Turn it into <em class="it">your own skill</em></h2>
+    <p class="lead">Now put all of it (your Pinterest board, your Metricool insights and the Apify breakdown) into one IG carousel skill. Use Anthropic's own <b>skill-creator</b> to build it, in the same chat.</p>
+    <div class="prompt">
+      <div class="hd"><span class="w"><img src="img/anthropic.png" alt="">Prompt · skill-creator</span><button class="copy">Copy</button></div>
+      <div class="tx">Use the skill-creator skill to make me a skill called <mark>ig-carousel</mark>.
+Use everything in this chat: my Pinterest board, what my best carousels have in common, and the Apify breakdown.
+The skill should suggest topics, write slide 1 as the payoff and slide 2 as a re-hook, pick visuals from my Pinterest board, and always show me a storyboard to review before anything gets exported.
+Ask me questions if anything is unclear.</div>
+    </div>
+    <div class="shot"><div class="bar"><i></i><i></i><i></i>github.com/anthropics/skills · skill-creator</div><div class="crop" style="height:300px"><img src="img/page_skillcreator.jpg" alt=""></div></div>
+
+    <p>Here's a starting skeleton. Fill in the brackets with what <b>you</b> found:</p>
+    <div class="code">
+      <div class="bar"><span class="f"><svg viewBox="0 0 44 54"><path d="M4 2h26l12 12v38H4z" fill="none" stroke="#fff" stroke-width="3"/><path d="M30 2v12h12" fill="none" stroke="#fff" stroke-width="3"/></svg>ig-carousel/SKILL.md</span><button class="copy">Copy</button></div>
+<pre><span class="c">---</span>
+<span class="k">name:</span> ig-carousel
+<span class="k">description:</span> Plans and designs Instagram carousels in my style.
+  Use when I type /ig-carousel or ask for a carousel or carousel ideas.
+<span class="c">---</span>
+
+<span class="h"># IG carousel</span>
+
+<span class="h">## My taste</span>
+- Visual words: <span class="s">[surreal, dreamscape, futurescape, conceptual illustration]</span>
+- Reference board: Pinterest › <span class="s">"IG carousels"</span>. Open it with
+  Claude in Chrome and pick the pins that fit each carousel.
+- Avoid: <span class="s">[looks you're tired of seeing]</span>
+
+<span class="h">## What works for me (from Metricool)</span>
+- Slide 1 = the payoff. Put the result on the cover.
+- Slide 2 = a re-hook. A new reason to keep swiping.
+- <span class="s">[anything else your own numbers showed]</span>
+
+<span class="h">## Formats from top creators (from Apify)</span>
+- <span class="s">[topic] · [format] · [visuals]</span>
+- <span class="s">[topic] · [format] · [visuals]</span>
+
+<span class="h">## Steps</span>
+1. Suggest the best topics for me, based on my winners and the
+   formats above. Wait for me to pick one.
+2. Write the slide-by-slide outline: slide 1 payoff, slide 2 re-hook.
+3. Pick visuals from my Pinterest board with Claude in Chrome.
+   Say which pin inspired which slide.
+4. Build the slides at 1080×1350.
+5. Show every slide in a storyboard I can click through and
+   rearrange. Only export when I say so.
+
+<span class="h">## Rules</span>
+- Plain English, one idea per slide.
+- Real numbers only. Never invent a stat.</pre>
+    </div>
+  </section>
+
+  <!-- STEP 04 -->
+  <section class="sec">
+    <div class="kick"><span class="num">04</span><span class="lab">Step four</span></div>
+    <h2 class="tt">Invoke it <em class="it">every time</em></h2>
+    <p class="lead">Next time you need a carousel, just call the skill. Ask it for the best topics, then let it pick the visuals from your saved Pinterest board using Claude in Chrome.</p>
+    <div class="prompt">
+      <div class="hd"><span class="w"><img src="img/claude-spark.svg" alt="">Prompt · Claude</span><button class="copy">Copy</button></div>
+      <div class="tx"><mark>/ig-carousel</mark> Suggest the best carousel topics for me right now.
+Once I pick one, open my Pinterest board "IG carousels" in Chrome and pick the visuals.
+Then show me the storyboard before you export anything.</div>
+    </div>
+    <div class="shot"><div class="bar"><i></i><i></i><i></i>claude.com · Claude in Chrome</div><div class="crop" style="height:380px;background:#141414"><img src="img/page_chrome.jpg" alt="" style="margin-top:-120px"></div></div>
+
+    <h3 class="tt">Review it in a storyboard before you export</h3>
+    <p>Claude lays every slide out in a storyboard, and I still click through and move things around myself.</p>
+    <div class="sb">
+      <div class="bar"><span>Storyboard · ig-carousel</span><span style="color:var(--mute)">12 slides · 1080×1350</span></div>
+      <div class="grid">
+        <div><img src="img/videoeditor_01.jpg" alt=""><span>01</span></div>
+        <div class="slot"><img src="img/videoeditor_02.jpg" alt=""><span>02</span></div>
+        <div><img src="img/videoeditor_03.jpg" alt=""><span>03</span></div>
+        <div><img src="img/videoeditor_04.jpg" alt=""><span>04</span></div>
+        <div class="lift"><img src="img/videoeditor_05.jpg" alt=""><span>05</span><img class="cur" src="img/cursor.png" alt=""></div>
+        <div><img src="img/videoeditor_06.jpg" alt=""><span>06</span></div>
+        <div><img src="img/videoeditor_07.jpg" alt=""><span>07</span></div>
+        <div><img src="img/videoeditor_08.jpg" alt=""><span>08</span></div>
+        <div><img src="img/videoeditor_09.jpg" alt=""><span>09</span></div>
+        <div><img src="img/videoeditor_10.jpg" alt=""><span>10</span></div>
+        <div><img src="img/videoeditor_11.jpg" alt=""><span>11</span></div>
+        <div><img src="img/videoeditor_12.jpg" alt=""><span>12</span></div>
+      </div>
+      <div class="foot"><span class="pill">review first</span><span class="pill lt" style="opacity:.5">export</span></div>
+    </div>
+    <div class="prompt">
+      <div class="hd"><span class="w"><img src="img/claude-spark.svg" alt="">Prompt · storyboard</span><button class="copy">Copy</button></div>
+      <div class="tx">Before you export, build me a storyboard of this carousel: every slide in a grid, click a slide to see it big, drag to reorder, and a notes box under each slide.
+Don't export until I say "go".</div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="sec">
+    <div class="kick"><span class="num">✓</span><span class="lab">The carousels</span></div>
+    <h2 class="tt">What it looks like <em class="it">for real</em></h2>
+    <p class="lead">These are my own carousels and their real view counts.</p>
+    <div class="res">
+      <div><img src="img/cover_videoeditor.jpg" alt=""><div class="v">97,456<small>VIEWS</small></div></div>
+      <div><img src="img/cover_plugins.jpg" alt=""><div class="v">59,438<small>VIEWS</small></div></div>
+      <div><img src="img/cover_artifacts.jpg" alt=""><div class="v">34,370<small>VIEWS</small></div></div>
+      <div><img src="img/cover_whatsapp.jpg" alt=""><div class="v">28,788<small>VIEWS</small></div></div>
+      <div><img src="img/cover_marketing.jpg" alt=""><div class="v">28,706<small>VIEWS</small></div></div>
+    </div>
+    <div class="stepsmini">
+      <div><b>01</b>Teach Claude your taste</div>
+      <div><b>02</b>Steal what already works</div>
+      <div><b>03</b>Build your carousel skill</div>
+      <div><b>04</b>Invoke it every time</div>
+    </div>
+  </section>
+
+  <!-- SIGN OFF -->
+  <section class="end">
+    <p class="lead" style="max-width:780px;margin:0 auto 34px">Set it up once, and every carousel after that starts from your taste instead of Claude's default. If you try it, tag me. I'd love to see what you make.</p>
+    <div class="love tt">Love, <span>Vibha</span></div>
+    <div><span class="me2"><img src="img/avatar.jpg" alt="">@vibha.in.progress</span></div>
+    <div class="hop">Want this done for you? I'm building Hop 🐇</div>
+  </section>
+
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+  const box = b.closest('.prompt, .code'); const t = box.querySelector('.tx, pre').innerText;
+  navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied ✓'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1600); });
+}));
+</script>
+</body>
+</html>
